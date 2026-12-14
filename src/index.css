@@ -1,0 +1,153 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+/* Umumiy body va html uchun */
+:root {
+  --transition-speed: 0.3s;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Montserrat", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-speed),
+    color var(--transition-speed);
+}
+
+/* Barcha elementlarga box-sizing qo‘shamiz */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Input va button lar uchun umumiy */
+input,
+button,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: background-color var(--transition-speed),
+    color var(--transition-speed), border var(--transition-speed);
+}
+
+/* Linklar */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Responsive font adjustment */
+@media (max-width: 600px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 601px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+
+/* ===================== Responsive asos (telefon / planshet / noutbuk / kompyuter) ===================== */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  overflow-wrap: break-word; /* uzun ism va matnlar ekrandan chiqib ketmasin */
+}
+
+img,
+video,
+canvas,
+iframe,
+svg {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+table {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Telefon: iOS Safari 16px dan kichik inputga zoom qiladi */
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Sensorli ekran: barmoq uchun qulay o'lcham, hover effektlari "yopishib" qolmasin */
+@media (pointer: coarse) {
+  button,
+  input:not([type="checkbox"]):not([type="radio"]),
+  select {
+    min-height: 44px;
+  }
+}
+
+@media (hover: none) {
+  *:hover {
+    transform: none !important;
+  }
+}
+
+/* Gorizontal telefon (past balandlik) */
+@media (max-height: 480px) and (orientation: landscape) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Katta monitorlar: matn biroz kattaroq */
+@media (min-width: 1920px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Chop etish */
+@media print {
+  nav,
+  button {
+    display: none !important;
+  }
+}
