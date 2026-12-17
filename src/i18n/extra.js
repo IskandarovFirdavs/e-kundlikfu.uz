@@ -22,15 +22,28 @@ export const extraTranslations = {
       tashkentTime: "Toshkent vaqti",
     },
     dashboard: {
-      title: { university: "Universitet", faculty: "Fakultet", department: "Kafedra", teacher: "Mening talabalarim" },
+      title: {
+        university: "Universitet",
+        faculty: "Fakultet",
+        department: "Kafedra",
+        teacher: "Mening talabalarim",
+      },
       pageTitle: "Boshqaruv paneli",
-      details: { title: "Qo‘shimcha ma’lumot", withPracticeDays: "Amaliyot kuni bor talabalar", withoutPracticeDays: "Amaliyot kuni yo‘q talabalar", teachers: "O‘qituvchilar", reportsTotal: "Jami hisobotlar", pdfGenerating: "PDF tayyorlanmoqda" },
+      details: {
+        title: "Qo‘shimcha ma’lumot",
+        withPracticeDays: "Amaliyot kuni bor talabalar",
+        withoutPracticeDays: "Amaliyot kuni yo‘q talabalar",
+        teachers: "O‘qituvchilar",
+        reportsTotal: "Jami hisobotlar",
+        pdfGenerating: "PDF tayyorlanmoqda",
+      },
       updating: "Yangilanmoqda...",
       dateFrom: "Boshlanish sanasi",
       dateTo: "Tugash sanasi",
       clear: "Tozalash",
       refresh: "Yangilash",
-      filterNote: "Sana filtri amaliyot kunlari, hisobotlar va tanlangan davrdagi talabalar sonini cheklaydi. Talabalar umumiy soni, yakuniy hisobotlar, “Bugun” bloki va oxirgi 14 kunlik grafik doim joriy holatni ko‘rsatadi.",
+      filterNote:
+        "Sana filtri amaliyot kunlari, hisobotlar va tanlangan davrdagi talabalar sonini cheklaydi. Talabalar umumiy soni, yakuniy hisobotlar, “Bugun” bloki va oxirgi 14 kunlik grafik doim joriy holatni ko‘rsatadi.",
       cards: {
         students: "Talabalar",
         practiceDays: "Amaliyot kunlari",
@@ -39,17 +52,51 @@ export const extraTranslations = {
         finalApproved: "Tasdiqlangan yakuniy hisobotlar",
         waitingForMe: "Mening javobimni kutmoqda",
         pdfErrors: "PDF xatolari",
-        pdfFailedHint: "{n} ta yakuniy hisobotning PDF faylini tayyorlab bo‘lmadi",
+        pdfFailedHint:
+          "{n} ta yakuniy hisobotning PDF faylini tayyorlab bo‘lmadi",
       },
-      today: { title: "Bugun", practiceDays: "Amaliyot kunlari", inProgress: "Hozir davom etmoqda", withReport: "Hisobot yuborilgan" },
-      charts: { reportsPerDay: "Oxirgi 14 kundagi hisobotlar", practiceStatus: "Amaliyot kunlari holati", finalStatus: "Yakuniy hisobotlar holati" },
-      status: { no_permission: "Hali boshlanmagan", pending: "Davom etmoqda", success: "Hisobot yuborilgan", rejected: "O‘tkazib yuborilgan" },
-      columns: { faculty: "Fakultet", department: "Kafedra", group: "Guruh", students: "Talabalar", practiceDays: "Amaliyot kunlari", done: "Bajarilgan", missed: "O‘tkazilgan", reportRate: "Ko‘rsatkich", approved: "Tasdiqlangan yakuniy" },
+      today: {
+        title: "Bugun",
+        practiceDays: "Amaliyot kunlari",
+        inProgress: "Hozir davom etmoqda",
+        withReport: "Hisobot yuborilgan",
+      },
+      charts: {
+        reportsPerDay: "Oxirgi 14 kundagi hisobotlar",
+        practiceStatus: "Amaliyot kunlari holati",
+        finalStatus: "Yakuniy hisobotlar holati",
+      },
+      status: {
+        no_permission: "Hali boshlanmagan",
+        pending: "Davom etmoqda",
+        success: "Hisobot yuborilgan",
+        rejected: "O‘tkazib yuborilgan",
+      },
+      columns: {
+        faculty: "Fakultet",
+        department: "Kafedra",
+        group: "Guruh",
+        students: "Talabalar",
+        practiceDays: "Amaliyot kunlari",
+        done: "Bajarilgan",
+        missed: "O‘tkazilgan",
+        reportRate: "Ko‘rsatkich",
+        approved: "Tasdiqlangan yakuniy",
+      },
       breakdownTitle: "Bo‘linma bo‘yicha",
-      attention: { title: "E’tibor talab qiladi", empty: "O‘tkazib yuborilgan kunlar yo‘q", missedDays: "{n} kun o‘tkazilgan" },
+      attention: {
+        title: "E’tibor talab qiladi",
+        empty: "O‘tkazib yuborilgan kunlar yo‘q",
+        missedDays: "{n} kun o‘tkazilgan",
+      },
       noTeacher: "O‘qituvchisi yo‘q talabalar: {n}",
       noData: "Ma’lumot yo‘q",
-      errors: { forbidden: "Sizda ruxsat yo‘q", loadFailed: "Boshqaruv panelini yuklab bo‘lmadi", dateOrder: "Tugash sanasi boshlanish sanasidan oldin bo‘lishi mumkin emas." },
+      errors: {
+        forbidden: "Sizda ruxsat yo‘q",
+        loadFailed: "Boshqaruv panelini yuklab bo‘lmadi",
+        dateOrder:
+          "Tugash sanasi boshlanish sanasidan oldin bo‘lishi mumkin emas.",
+      },
     },
     nav: {
       dashboard: "Boshqaruv paneli",
@@ -59,45 +106,60 @@ export const extraTranslations = {
       students: "Talabalar",
     },
     errors: {
-      network: "Server bilan aloqa yo‘q. Internetni tekshirib, qayta urinib ko‘ring.",
+      network:
+        "Server bilan aloqa yo‘q. Internetni tekshirib, qayta urinib ko‘ring.",
       tooMany: "Juda ko‘p urinish. {n} daqiqadan keyin qayta urinib ko‘ring.",
       sessionExpired: "Sessiya muddati tugadi. Qaytadan tizimga kiring.",
-      server: "Serverda xatolik yuz berdi. Birozdan keyin qayta urinib ko‘ring.",
+      server:
+        "Serverda xatolik yuz berdi. Birozdan keyin qayta urinib ko‘ring.",
       forbidden: "Bu amal uchun ruxsatingiz yo‘q.",
       notFound: "Topilmadi yoki sizga ko‘rinmaydi.",
       conflict: "Bu amal hozirgi holatda mumkin emas. Sahifa yangilandi.",
       unknown: "Noma’lum xatolik yuz berdi.",
     },
     srv: {
-      dateOrder: "Tugash sanasi boshlanish sanasidan oldin bo‘lishi mumkin emas.",
+      dateOrder:
+        "Tugash sanasi boshlanish sanasidan oldin bo‘lishi mumkin emas.",
       badCredentials: "Login yoki parol noto‘g‘ri.",
       tooMany: "Juda ko‘p noto‘g‘ri urinish. Keyinroq qayta urinib ko‘ring.",
       wrongPassword: "Parol noto‘g‘ri.",
-      noTeacher: "Sizga biriktirilgan o‘qituvchi yo‘q. Administratorga murojaat qiling.",
+      noTeacher:
+        "Sizga biriktirilgan o‘qituvchi yo‘q. Administratorga murojaat qiling.",
       noReports: "Sizda hali kunlik hisobotlar yo‘q.",
       notFinished: "Amaliyot hali tugamagan: {n} ta amaliyot kuni hali ochiq.",
-      alreadyHasFinal: "Sizda yakuniy hisobot allaqachon bor. Uni faqat rad etilgandan keyin qayta yaratish mumkin.",
-      cannotRegenerate: "Yakuniy hisobotni faqat rad etilgandan yoki PDF tayyorlanmaganidan keyin qayta yaratish mumkin.",
+      alreadyHasFinal:
+        "Sizda yakuniy hisobot allaqachon bor. Uni faqat rad etilgandan keyin qayta yaratish mumkin.",
+      cannotRegenerate:
+        "Yakuniy hisobotni faqat rad etilgandan yoki PDF tayyorlanmaganidan keyin qayta yaratish mumkin.",
       notWaitingSignature: "Bu yakuniy hisobot o‘qituvchi imzosini kutmayapti.",
       pdfNotReady: "PDF hali tayyor emas.",
-      onlySignedApprove: "Faqat o‘qituvchi imzolagan yakuniy hisobotni tasdiqlash mumkin.",
-      onlyPendingReject: "Faqat kutilayotgan yoki imzolangan yakuniy hisobotni rad etish mumkin.",
-      reportOnlyPending: "Hisobotni faqat amaliyot vaqti ichida yuborish mumkin.",
+      onlySignedApprove:
+        "Faqat o‘qituvchi imzolagan yakuniy hisobotni tasdiqlash mumkin.",
+      onlyPendingReject:
+        "Faqat kutilayotgan yoki imzolangan yakuniy hisobotni rad etish mumkin.",
+      reportOnlyPending:
+        "Hisobotni faqat amaliyot vaqti ichida yuborish mumkin.",
       dayNotYours: "Bu amaliyot kuni sizga tegishli emas.",
       dayHasReport: "Bu amaliyot kuni uchun hisobot allaqachon yuborilgan.",
       badPhoto: "Fayl yaroqli rasm emas. JPEG yoki PNG rasm yuboring.",
       photoTooLarge: "Rasm juda katta. Eng ko‘pi {n} MB.",
-      hasStudents: "Bu bo‘limda hali talabalar bor. Avval talabalarni ko‘chiring yoki o‘chiring.",
+      hasStudents:
+        "Bu bo‘limda hali talabalar bor. Avval talabalarni ko‘chiring yoki o‘chiring.",
       usernameTaken: "Bu login bilan foydalanuvchi allaqachon mavjud.",
       studentNeedsGroup: "Talabaga guruh biriktirilishi shart.",
       studentNeedsTeacher: "Talabaga o‘qituvchi biriktirilishi shart.",
-      teacherHasStudents: "Bu o‘qituvchida hali talabalar bor. Avval ularni boshqa o‘qituvchiga biriktiring.",
-      stillDean: "Bu foydalanuvchi hali fakultet dekani. Avval boshqa dekan tayinlang.",
-      stillDeputy: "Bu foydalanuvchi hali dekan o‘rinbosari. Avval boshqasini tayinlang.",
-      stillHead: "Bu foydalanuvchi hali kafedra mudiri. Avval boshqa mudir tayinlang.",
+      teacherHasStudents:
+        "Bu o‘qituvchida hali talabalar bor. Avval ularni boshqa o‘qituvchiga biriktiring.",
+      stillDean:
+        "Bu foydalanuvchi hali fakultet dekani. Avval boshqa dekan tayinlang.",
+      stillDeputy:
+        "Bu foydalanuvchi hali dekan o‘rinbosari. Avval boshqasini tayinlang.",
+      stillHead:
+        "Bu foydalanuvchi hali kafedra mudiri. Avval boshqa mudir tayinlang.",
       studentNoTeacher: "Bu talabaga o‘qituvchi biriktirilmagan.",
       endAfterStart: "Tugash vaqti boshlanish vaqtidan keyin bo‘lishi kerak.",
-      cannotChangeStudent: "Bu kun uchun hisobot yuborilgan. Talabani o‘zgartirib bo‘lmaydi.",
+      cannotChangeStudent:
+        "Bu kun uchun hisobot yuborilgan. Talabani o‘zgartirib bo‘lmaydi.",
       reportLocked: "Hisobotni o‘zgartirib yoki o‘chirib bo‘lmaydi.",
       forbidden: "Bu amal uchun ruxsatingiz yo‘q.",
       required: "Bu maydon to‘ldirilishi shart.",
@@ -182,22 +244,27 @@ export const extraTranslations = {
       startsIn: "Boshlanishiga qolgan vaqt:",
       sent: "Bugungi hisobot yuborilgan",
       viewReport: "Hisobotni ko‘rish",
-      allDone: "Barcha amaliyot kunlari tugadi. Endi yakuniy hisobot yozishingiz mumkin.",
+      allDone:
+        "Barcha amaliyot kunlari tugadi. Endi yakuniy hisobot yozishingiz mumkin.",
       openFinal: "Yakuniy hisobotga o‘tish",
       reportSent: "Hisobot muvaffaqiyatli yuborildi.",
       timeWindow: "Vaqt oralig‘i",
     },
     reportForm: {
       notPendingTitle: "Hozir hisobot yuborib bo‘lmaydi",
-      notStarted: "Bu amaliyot kuni hali boshlanmagan. Hisobotni {date} kuni {start}–{end} oralig‘ida yuborishingiz mumkin.",
+      notStarted:
+        "Bu amaliyot kuni hali boshlanmagan. Hisobotni {date} kuni {start}–{end} oralig‘ida yuborishingiz mumkin.",
       alreadySent: "Bu kun uchun hisobot allaqachon yuborilgan.",
       missed: "Bu kunning vaqti tugagan. Hisobot yuborilmagan.",
       confirmTitle: "Hisobotni yuborasizmi?",
-      confirmText: "Yuborilgan hisobotni keyin o‘zgartirib yoki o‘chirib bo‘lmaydi. Matn, rasm va joylashuvni tekshiring.",
+      confirmText:
+        "Yuborilgan hisobotni keyin o‘zgartirib yoki o‘chirib bo‘lmaydi. Matn, rasm va joylashuvni tekshiring.",
       confirmSend: "Ha, yuborish",
       uploading: "Yuklanmoqda: {n}%",
-      httpsRequired: "Kamera va joylashuv faqat xavfsiz (https) sahifada ishlaydi. Administratorga murojaat qiling.",
-      locationWhy: "Joylashuv amaliyot joyida ekaningizni tasdiqlash uchun kerak. Ruxsat bermasangiz, hisobot yuborilmaydi.",
+      httpsRequired:
+        "Kamera va joylashuv faqat xavfsiz (https) sahifada ishlaydi. Administratorga murojaat qiling.",
+      locationWhy:
+        "Joylashuv amaliyot joyida ekaningizni tasdiqlash uchun kerak. Ruxsat bermasangiz, hisobot yuborilmaydi.",
       distance: "Amaliyot joyigacha masofa: {d}",
       accuracy: "Aniqlik: ±{d}",
       photoInvalid: "Bu fayl rasm emas. JPEG yoki PNG rasm tanlang.",
@@ -222,27 +289,32 @@ export const extraTranslations = {
     finalReport: {
       title: "Yakuniy hisobot",
       listTitle: "Yakuniy hisobotlar",
-      intro: "Barcha amaliyot kunlari tugagach, xulosa yozing. Server PDF hisobotni avtomatik tayyorlaydi.",
+      intro:
+        "Barcha amaliyot kunlari tugagach, xulosa yozing. Server PDF hisobotni avtomatik tayyorlaydi.",
       cannotCreate: "Yakuniy hisobotni hozircha yaratib bo‘lmaydi:",
       blockers: {
-        noTeacher: "Sizga o‘qituvchi biriktirilmagan. Administratorga murojaat qiling.",
+        noTeacher:
+          "Sizga o‘qituvchi biriktirilmagan. Administratorga murojaat qiling.",
         noDays: "Sizda amaliyot kunlari yo‘q.",
         openDays: "{n} ta amaliyot kuni hali tugamagan.",
         noReports: "Sizda birorta ham kunlik hisobot yo‘q.",
       },
       conclusion: "Xulosa",
-      conclusionHint: "Amaliyot davomida nimalarni o‘rgandingiz (kamida 20 ta belgi).",
+      conclusionHint:
+        "Amaliyot davomida nimalarni o‘rgandingiz (kamida 20 ta belgi).",
       safety: "Qo‘shimcha xavfsizlik qoidalari (ixtiyoriy)",
       safetyHint: "Yo‘nalishingizning asosiy qoidalarini server o‘zi qo‘shadi.",
       references: "Foydalanilgan adabiyotlar (ixtiyoriy)",
-      referencesHint: "Har bir adabiyot alohida qatorda. Bo‘sh qoldirilsa, standart ro‘yxat qo‘yiladi.",
+      referencesHint:
+        "Har bir adabiyot alohida qatorda. Bo‘sh qoldirilsa, standart ro‘yxat qo‘yiladi.",
       chars: "{n} ta belgi",
       create: "Yakuniy hisobotni yaratish",
       creating: "Yaratilmoqda...",
       regenerate: "Tuzatib, qayta yaratish",
       regenerating: "Qayta yaratilmoqda...",
       fixAndRegenerate: "Xatolarni tuzatib qayta yuboring",
-      generating: "Server PDF hisobotni tayyorlamoqda. Bu bir daqiqagacha vaqt olishi mumkin...",
+      generating:
+        "Server PDF hisobotni tayyorlamoqda. Bu bir daqiqagacha vaqt olishi mumkin...",
       pdfFailed: "PDF tayyorlanmadi:",
       rejectedBy: "Kafedra mudiri rad etdi",
       headComment: "Mudir izohi",
@@ -283,12 +355,14 @@ export const extraTranslations = {
       empty: "Yakuniy hisobotlar yo‘q.",
       filterWaitingMe: "Mening imzoyimni kutmoqda",
       filterWaitingDecision: "Qarorimni kutmoqda",
-      qrNote: "QR kod — E-Kundalik tizimining ichki tekshiruvi. Bu ERI (E-IMZO) emas.",
+      qrNote:
+        "QR kod — E-Kundalik tizimining ichki tekshiruvi. Bu ERI (E-IMZO) emas.",
       qrCode: "QR kod",
       verifyLink: "Tekshirish havolasi",
       openDetails: "Ochish",
       noFile: "PDF fayl hali yo‘q.",
-      fileExpired: "Havola eskirgan bo‘lishi mumkin. Sahifa yangilandi, qayta bosing.",
+      fileExpired:
+        "Havola eskirgan bo‘lishi mumkin. Sahifa yangilandi, qayta bosing.",
       history: "Oldingi yakuniy hisobotlar",
       total: "Jami",
     },
@@ -322,8 +396,10 @@ export const extraTranslations = {
       sessionExpired: "Sessiya muddati tugadi. Qaytadan kiring.",
     },
     adminExtra: {
-      deleteWarning: "Haqiqatan ham o‘chirmoqchimisiz? Bu amalni ortga qaytarib bo‘lmaydi.",
-      deleteCascade: "Diqqat: ichidagi barcha bo‘limlar ham o‘chiriladi (talabalar bo‘lmasa).",
+      deleteWarning:
+        "Haqiqatan ham o‘chirmoqchimisiz? Bu amalni ortga qaytarib bo‘lmaydi.",
+      deleteCascade:
+        "Diqqat: ichidagi barcha bo‘limlar ham o‘chiriladi (talabalar bo‘lmasa).",
       deleting: "O‘chirilmoqda...",
       saved: "Saqlandi.",
       created: "Yaratildi.",
@@ -360,15 +436,28 @@ export const extraTranslations = {
       tashkentTime: "Ташкентское время",
     },
     dashboard: {
-      title: { university: "Университет", faculty: "Факультет", department: "Кафедра", teacher: "Мои студенты" },
+      title: {
+        university: "Университет",
+        faculty: "Факультет",
+        department: "Кафедра",
+        teacher: "Мои студенты",
+      },
       pageTitle: "Панель управления",
-      details: { title: "Дополнительно", withPracticeDays: "Студенты с днями практики", withoutPracticeDays: "Студенты без дней практики", teachers: "Преподаватели", reportsTotal: "Всего отчётов", pdfGenerating: "PDF готовится" },
+      details: {
+        title: "Дополнительно",
+        withPracticeDays: "Студенты с днями практики",
+        withoutPracticeDays: "Студенты без дней практики",
+        teachers: "Преподаватели",
+        reportsTotal: "Всего отчётов",
+        pdfGenerating: "PDF готовится",
+      },
       updating: "Обновление...",
       dateFrom: "Дата начала",
       dateTo: "Дата окончания",
       clear: "Сбросить",
       refresh: "Обновить",
-      filterNote: "Фильтр по датам ограничивает дни практики, отчёты и число студентов за период. Общее число студентов, итоговые отчёты, блок «Сегодня» и график за 14 дней всегда показывают текущее состояние.",
+      filterNote:
+        "Фильтр по датам ограничивает дни практики, отчёты и число студентов за период. Общее число студентов, итоговые отчёты, блок «Сегодня» и график за 14 дней всегда показывают текущее состояние.",
       cards: {
         students: "Студенты",
         practiceDays: "Дни практики",
@@ -379,15 +468,47 @@ export const extraTranslations = {
         pdfErrors: "Ошибки PDF",
         pdfFailedHint: "Не удалось подготовить PDF у итоговых отчётов: {n}",
       },
-      today: { title: "Сегодня", practiceDays: "Дни практики", inProgress: "Идёт сейчас", withReport: "Отчёт отправлен" },
-      charts: { reportsPerDay: "Отчёты за последние 14 дней", practiceStatus: "Статусы дней практики", finalStatus: "Статусы итоговых отчётов" },
-      status: { no_permission: "Ещё не начался", pending: "Идёт сейчас", success: "Отчёт отправлен", rejected: "Пропущен" },
-      columns: { faculty: "Факультет", department: "Кафедра", group: "Группа", students: "Студенты", practiceDays: "Дни практики", done: "Выполнено", missed: "Пропущено", reportRate: "Показатель", approved: "Утверждённые итоговые" },
+      today: {
+        title: "Сегодня",
+        practiceDays: "Дни практики",
+        inProgress: "Идёт сейчас",
+        withReport: "Отчёт отправлен",
+      },
+      charts: {
+        reportsPerDay: "Отчёты за последние 14 дней",
+        practiceStatus: "Статусы дней практики",
+        finalStatus: "Статусы итоговых отчётов",
+      },
+      status: {
+        no_permission: "Ещё не начался",
+        pending: "Идёт сейчас",
+        success: "Отчёт отправлен",
+        rejected: "Пропущен",
+      },
+      columns: {
+        faculty: "Факультет",
+        department: "Кафедра",
+        group: "Группа",
+        students: "Студенты",
+        practiceDays: "Дни практики",
+        done: "Выполнено",
+        missed: "Пропущено",
+        reportRate: "Показатель",
+        approved: "Утверждённые итоговые",
+      },
       breakdownTitle: "По подразделениям",
-      attention: { title: "Требуют внимания", empty: "Пропущенных дней нет", missedDays: "Пропущено дней: {n}" },
+      attention: {
+        title: "Требуют внимания",
+        empty: "Пропущенных дней нет",
+        missedDays: "Пропущено дней: {n}",
+      },
       noTeacher: "Студентов без преподавателя: {n}",
       noData: "Нет данных",
-      errors: { forbidden: "У вас нет доступа", loadFailed: "Не удалось загрузить панель управления", dateOrder: "Дата окончания не может быть раньше даты начала." },
+      errors: {
+        forbidden: "У вас нет доступа",
+        loadFailed: "Не удалось загрузить панель управления",
+        dateOrder: "Дата окончания не может быть раньше даты начала.",
+      },
     },
     nav: {
       dashboard: "Панель управления",
@@ -411,31 +532,43 @@ export const extraTranslations = {
       badCredentials: "Неверный логин или пароль.",
       tooMany: "Слишком много неудачных попыток. Попробуйте позже.",
       wrongPassword: "Неверный пароль.",
-      noTeacher: "У вас нет прикреплённого преподавателя. Обратитесь к администратору.",
+      noTeacher:
+        "У вас нет прикреплённого преподавателя. Обратитесь к администратору.",
       noReports: "У вас ещё нет ежедневных отчётов.",
       notFinished: "Практика ещё не закончена: открыто дней практики — {n}.",
-      alreadyHasFinal: "У вас уже есть итоговый отчёт. Создать заново можно только после отклонения.",
-      cannotRegenerate: "Итоговый отчёт можно пересоздать только после отклонения или ошибки PDF.",
-      notWaitingSignature: "Этот итоговый отчёт не ожидает подписи преподавателя.",
+      alreadyHasFinal:
+        "У вас уже есть итоговый отчёт. Создать заново можно только после отклонения.",
+      cannotRegenerate:
+        "Итоговый отчёт можно пересоздать только после отклонения или ошибки PDF.",
+      notWaitingSignature:
+        "Этот итоговый отчёт не ожидает подписи преподавателя.",
       pdfNotReady: "PDF ещё не готов.",
-      onlySignedApprove: "Утвердить можно только отчёт, подписанный преподавателем.",
-      onlyPendingReject: "Отклонить можно только ожидающий или подписанный отчёт.",
+      onlySignedApprove:
+        "Утвердить можно только отчёт, подписанный преподавателем.",
+      onlyPendingReject:
+        "Отклонить можно только ожидающий или подписанный отчёт.",
       reportOnlyPending: "Отчёт можно отправить только во время практики.",
       dayNotYours: "Этот день практики не ваш.",
       dayHasReport: "Отчёт за этот день уже отправлен.",
       badPhoto: "Файл не является фото. Отправьте фото JPEG или PNG.",
       photoTooLarge: "Фото слишком большое. Максимум {n} МБ.",
-      hasStudents: "Здесь ещё есть студенты. Сначала переведите или удалите студентов.",
+      hasStudents:
+        "Здесь ещё есть студенты. Сначала переведите или удалите студентов.",
       usernameTaken: "Пользователь с таким логином уже существует.",
       studentNeedsGroup: "Студенту нужно указать группу.",
       studentNeedsTeacher: "Студенту нужно указать преподавателя.",
-      teacherHasStudents: "У этого преподавателя ещё есть студенты. Сначала прикрепите их к другому.",
-      stillDean: "Пользователь ещё декан факультета. Сначала назначьте другого декана.",
-      stillDeputy: "Пользователь ещё заместитель декана. Сначала назначьте другого.",
-      stillHead: "Пользователь ещё заведующий кафедрой. Сначала назначьте другого.",
+      teacherHasStudents:
+        "У этого преподавателя ещё есть студенты. Сначала прикрепите их к другому.",
+      stillDean:
+        "Пользователь ещё декан факультета. Сначала назначьте другого декана.",
+      stillDeputy:
+        "Пользователь ещё заместитель декана. Сначала назначьте другого.",
+      stillHead:
+        "Пользователь ещё заведующий кафедрой. Сначала назначьте другого.",
       studentNoTeacher: "У этого студента нет преподавателя.",
       endAfterStart: "Время окончания должно быть позже времени начала.",
-      cannotChangeStudent: "За этот день уже есть отчёт. Студента изменить нельзя.",
+      cannotChangeStudent:
+        "За этот день уже есть отчёт. Студента изменить нельзя.",
       reportLocked: "Отчёт нельзя изменить или удалить.",
       forbidden: "У вас нет прав на это действие.",
       required: "Это поле обязательно.",
@@ -520,22 +653,27 @@ export const extraTranslations = {
       startsIn: "До начала:",
       sent: "Сегодняшний отчёт отправлен",
       viewReport: "Смотреть отчёт",
-      allDone: "Все дни практики завершены. Теперь можно написать итоговый отчёт.",
+      allDone:
+        "Все дни практики завершены. Теперь можно написать итоговый отчёт.",
       openFinal: "Перейти к итоговому отчёту",
       reportSent: "Отчёт успешно отправлен.",
       timeWindow: "Время",
     },
     reportForm: {
       notPendingTitle: "Сейчас отправить отчёт нельзя",
-      notStarted: "Этот день практики ещё не начался. Отчёт можно отправить {date} с {start} до {end}.",
+      notStarted:
+        "Этот день практики ещё не начался. Отчёт можно отправить {date} с {start} до {end}.",
       alreadySent: "Отчёт за этот день уже отправлен.",
       missed: "Время этого дня истекло. Отчёт не отправлен.",
       confirmTitle: "Отправить отчёт?",
-      confirmText: "Отправленный отчёт нельзя изменить или удалить. Проверьте текст, фото и местоположение.",
+      confirmText:
+        "Отправленный отчёт нельзя изменить или удалить. Проверьте текст, фото и местоположение.",
       confirmSend: "Да, отправить",
       uploading: "Загрузка: {n}%",
-      httpsRequired: "Камера и геолокация работают только на защищённой (https) странице. Обратитесь к администратору.",
-      locationWhy: "Геолокация нужна, чтобы подтвердить, что вы на месте практики. Без неё отчёт не отправится.",
+      httpsRequired:
+        "Камера и геолокация работают только на защищённой (https) странице. Обратитесь к администратору.",
+      locationWhy:
+        "Геолокация нужна, чтобы подтвердить, что вы на месте практики. Без неё отчёт не отправится.",
       distance: "Расстояние до места практики: {d}",
       accuracy: "Точность: ±{d}",
       photoInvalid: "Этот файл не является фото. Выберите JPEG или PNG.",
@@ -560,7 +698,8 @@ export const extraTranslations = {
     finalReport: {
       title: "Итоговый отчёт",
       listTitle: "Итоговые отчёты",
-      intro: "Когда все дни практики закончатся, напишите заключение. Сервер сам подготовит PDF.",
+      intro:
+        "Когда все дни практики закончатся, напишите заключение. Сервер сам подготовит PDF.",
       cannotCreate: "Итоговый отчёт пока нельзя создать:",
       blockers: {
         noTeacher: "У вас нет преподавателя. Обратитесь к администратору.",
@@ -573,7 +712,8 @@ export const extraTranslations = {
       safety: "Дополнительные правила безопасности (необязательно)",
       safetyHint: "Основные правила вашего направления сервер добавит сам.",
       references: "Использованная литература (необязательно)",
-      referencesHint: "Каждый источник с новой строки. Если пусто — будет стандартный список.",
+      referencesHint:
+        "Каждый источник с новой строки. Если пусто — будет стандартный список.",
       chars: "{n} символов",
       create: "Создать итоговый отчёт",
       creating: "Создание...",
@@ -621,7 +761,8 @@ export const extraTranslations = {
       empty: "Итоговых отчётов нет.",
       filterWaitingMe: "Ждут моей подписи",
       filterWaitingDecision: "Ждут моего решения",
-      qrNote: "QR-код — внутренняя проверка системы E-Kundalik. Это не ЭЦП (E-IMZO).",
+      qrNote:
+        "QR-код — внутренняя проверка системы E-Kundalik. Это не ЭЦП (E-IMZO).",
       qrCode: "QR-код",
       verifyLink: "Ссылка для проверки",
       openDetails: "Открыть",
@@ -660,8 +801,10 @@ export const extraTranslations = {
       sessionExpired: "Сессия истекла. Войдите снова.",
     },
     adminExtra: {
-      deleteWarning: "Вы действительно хотите удалить? Это действие нельзя отменить.",
-      deleteCascade: "Внимание: всё, что внутри, тоже будет удалено (если нет студентов).",
+      deleteWarning:
+        "Вы действительно хотите удалить? Это действие нельзя отменить.",
+      deleteCascade:
+        "Внимание: всё, что внутри, тоже будет удалено (если нет студентов).",
       deleting: "Удаление...",
       saved: "Сохранено.",
       created: "Создано.",
@@ -698,15 +841,28 @@ export const extraTranslations = {
       tashkentTime: "Tashkent time",
     },
     dashboard: {
-      title: { university: "University", faculty: "Faculty", department: "Department", teacher: "My students" },
+      title: {
+        university: "University",
+        faculty: "Faculty",
+        department: "Department",
+        teacher: "My students",
+      },
       pageTitle: "Dashboard",
-      details: { title: "More numbers", withPracticeDays: "Students with practice days", withoutPracticeDays: "Students without practice days", teachers: "Teachers", reportsTotal: "Total reports", pdfGenerating: "PDFs generating" },
+      details: {
+        title: "More numbers",
+        withPracticeDays: "Students with practice days",
+        withoutPracticeDays: "Students without practice days",
+        teachers: "Teachers",
+        reportsTotal: "Total reports",
+        pdfGenerating: "PDFs generating",
+      },
       updating: "Updating...",
       dateFrom: "From",
       dateTo: "To",
       clear: "Clear",
       refresh: "Refresh",
-      filterNote: "The date filter limits practice days, reports and the students counted in the period. Total students, final reports, the “Today” block and the 14-day chart always show the current state.",
+      filterNote:
+        "The date filter limits practice days, reports and the students counted in the period. Total students, final reports, the “Today” block and the 14-day chart always show the current state.",
       cards: {
         students: "Students",
         practiceDays: "Practice days",
@@ -717,15 +873,47 @@ export const extraTranslations = {
         pdfErrors: "PDF errors",
         pdfFailedHint: "{n} final report(s) could not get a PDF",
       },
-      today: { title: "Today", practiceDays: "Practice days", inProgress: "In progress now", withReport: "With report" },
-      charts: { reportsPerDay: "Reports in the last 14 days", practiceStatus: "Practice day statuses", finalStatus: "Final report statuses" },
-      status: { no_permission: "Upcoming", pending: "In progress", success: "Report sent", rejected: "Missed" },
-      columns: { faculty: "Faculty", department: "Department", group: "Group", students: "Students", practiceDays: "Practice days", done: "Done", missed: "Missed", reportRate: "Report rate", approved: "Approved final" },
+      today: {
+        title: "Today",
+        practiceDays: "Practice days",
+        inProgress: "In progress now",
+        withReport: "With report",
+      },
+      charts: {
+        reportsPerDay: "Reports in the last 14 days",
+        practiceStatus: "Practice day statuses",
+        finalStatus: "Final report statuses",
+      },
+      status: {
+        no_permission: "Upcoming",
+        pending: "In progress",
+        success: "Report sent",
+        rejected: "Missed",
+      },
+      columns: {
+        faculty: "Faculty",
+        department: "Department",
+        group: "Group",
+        students: "Students",
+        practiceDays: "Practice days",
+        done: "Done",
+        missed: "Missed",
+        reportRate: "Report rate",
+        approved: "Approved final",
+      },
       breakdownTitle: "Breakdown",
-      attention: { title: "Needs attention", empty: "No missed days", missedDays: "{n} missed day(s)" },
+      attention: {
+        title: "Needs attention",
+        empty: "No missed days",
+        missedDays: "{n} missed day(s)",
+      },
       noTeacher: "Students without a teacher: {n}",
       noData: "No data",
-      errors: { forbidden: "You do not have access", loadFailed: "Could not load the dashboard", dateOrder: "The end date cannot be before the start date." },
+      errors: {
+        forbidden: "You do not have access",
+        loadFailed: "Could not load the dashboard",
+        dateOrder: "The end date cannot be before the start date.",
+      },
     },
     nav: {
       dashboard: "Dashboard",
@@ -751,29 +939,41 @@ export const extraTranslations = {
       wrongPassword: "Wrong password.",
       noTeacher: "You have no attached teacher. Ask the administrator.",
       noReports: "You have no daily reports yet.",
-      notFinished: "Practice is not finished yet: {n} practice day(s) are still open.",
-      alreadyHasFinal: "You already have a final report. Regenerate it only after it is rejected.",
-      cannotRegenerate: "The final report can be regenerated only after it is rejected or failed.",
-      notWaitingSignature: "This final report is not waiting for the teacher's signature.",
+      notFinished:
+        "Practice is not finished yet: {n} practice day(s) are still open.",
+      alreadyHasFinal:
+        "You already have a final report. Regenerate it only after it is rejected.",
+      cannotRegenerate:
+        "The final report can be regenerated only after it is rejected or failed.",
+      notWaitingSignature:
+        "This final report is not waiting for the teacher's signature.",
       pdfNotReady: "The PDF is not ready yet.",
-      onlySignedApprove: "Only a final report signed by the teacher can be approved.",
-      onlyPendingReject: "Only a pending or signed final report can be rejected.",
+      onlySignedApprove:
+        "Only a final report signed by the teacher can be approved.",
+      onlyPendingReject:
+        "Only a pending or signed final report can be rejected.",
       reportOnlyPending: "You can send a report only during the practice time.",
       dayNotYours: "This practice day does not belong to you.",
       dayHasReport: "This practice day already has a report.",
       badPhoto: "The file is not a usable photo. Send a JPEG or PNG photo.",
       photoTooLarge: "The photo is too large. The maximum size is {n} MB.",
-      hasStudents: "This object still has students. Move or delete the students first.",
+      hasStudents:
+        "This object still has students. Move or delete the students first.",
       usernameTaken: "A user with that username already exists.",
       studentNeedsGroup: "A student must have a group.",
       studentNeedsTeacher: "A student must have an attached teacher.",
-      teacherHasStudents: "This teacher still has students. Attach them to another teacher first.",
-      stillDean: "This user is still the dean of a faculty. Choose another dean first.",
-      stillDeputy: "This user is still a deputy dean. Choose another one first.",
-      stillHead: "This user is still the head of a department. Choose another head first.",
+      teacherHasStudents:
+        "This teacher still has students. Attach them to another teacher first.",
+      stillDean:
+        "This user is still the dean of a faculty. Choose another dean first.",
+      stillDeputy:
+        "This user is still a deputy dean. Choose another one first.",
+      stillHead:
+        "This user is still the head of a department. Choose another head first.",
       studentNoTeacher: "This student has no attached teacher.",
       endAfterStart: "End time must be after start time.",
-      cannotChangeStudent: "This day already has a report. The student cannot be changed.",
+      cannotChangeStudent:
+        "This day already has a report. The student cannot be changed.",
       reportLocked: "Reports cannot be changed or deleted.",
       forbidden: "You are not allowed to do this.",
       required: "This field is required.",
@@ -858,22 +1058,27 @@ export const extraTranslations = {
       startsIn: "Starts in:",
       sent: "Today's report is sent",
       viewReport: "View report",
-      allDone: "All practice days are over. You can write the final report now.",
+      allDone:
+        "All practice days are over. You can write the final report now.",
       openFinal: "Go to the final report",
       reportSent: "The report was sent.",
       timeWindow: "Time",
     },
     reportForm: {
       notPendingTitle: "You cannot send a report now",
-      notStarted: "This practice day has not started yet. You can send the report on {date} from {start} to {end}.",
+      notStarted:
+        "This practice day has not started yet. You can send the report on {date} from {start} to {end}.",
       alreadySent: "A report for this day is already sent.",
       missed: "The time of this day is over. No report was sent.",
       confirmTitle: "Send the report?",
-      confirmText: "You cannot change or delete the report later. Check the text, the photo and the location.",
+      confirmText:
+        "You cannot change or delete the report later. Check the text, the photo and the location.",
       confirmSend: "Yes, send",
       uploading: "Uploading: {n}%",
-      httpsRequired: "Camera and location work only on a secure (https) page. Ask the administrator.",
-      locationWhy: "The location proves that you are at the practice place. Without it the report cannot be sent.",
+      httpsRequired:
+        "Camera and location work only on a secure (https) page. Ask the administrator.",
+      locationWhy:
+        "The location proves that you are at the practice place. Without it the report cannot be sent.",
       distance: "Distance to the practice place: {d}",
       accuracy: "Accuracy: ±{d}",
       photoInvalid: "This file is not a photo. Choose a JPEG or PNG photo.",
@@ -898,7 +1103,8 @@ export const extraTranslations = {
     finalReport: {
       title: "Final report",
       listTitle: "Final reports",
-      intro: "When all practice days are over, write the conclusion. The server builds the PDF.",
+      intro:
+        "When all practice days are over, write the conclusion. The server builds the PDF.",
       cannotCreate: "You cannot create the final report yet:",
       blockers: {
         noTeacher: "You have no attached teacher. Ask the administrator.",
@@ -907,7 +1113,8 @@ export const extraTranslations = {
         noReports: "You have no daily reports.",
       },
       conclusion: "Conclusion",
-      conclusionHint: "What you learned during the practice (at least 20 characters).",
+      conclusionHint:
+        "What you learned during the practice (at least 20 characters).",
       safety: "Extra safety rules (optional)",
       safetyHint: "The server adds the main rules of your direction.",
       references: "References (optional)",
@@ -918,7 +1125,8 @@ export const extraTranslations = {
       regenerate: "Fix and regenerate",
       regenerating: "Regenerating...",
       fixAndRegenerate: "Fix the text and send it again",
-      generating: "The server is building the PDF. It can take up to a minute...",
+      generating:
+        "The server is building the PDF. It can take up to a minute...",
       pdfFailed: "The PDF failed:",
       rejectedBy: "Rejected by the head of department",
       headComment: "Head's comment",
@@ -952,19 +1160,22 @@ export const extraTranslations = {
       commentTooShort: "The comment must have at least 3 characters.",
       openPdfFirst: "Open and check the PDF before you decide.",
       signed: "The report is signed.",
-      approved: "The report is approved. The PDF with the QR code is being built again.",
+      approved:
+        "The report is approved. The PDF with the QR code is being built again.",
       rejected: "The report is rejected.",
       created: "The final report is created. The PDF is being built.",
       regenerated: "The final report is regenerated. The PDF is being built.",
       empty: "No final reports.",
       filterWaitingMe: "Waiting for my signature",
       filterWaitingDecision: "Waiting for my decision",
-      qrNote: "The QR code is an internal check of E-Kundalik. It is not an ERI (E-IMZO) signature.",
+      qrNote:
+        "The QR code is an internal check of E-Kundalik. It is not an ERI (E-IMZO) signature.",
       qrCode: "QR code",
       verifyLink: "Verification link",
       openDetails: "Open",
       noFile: "There is no PDF file yet.",
-      fileExpired: "The link may have expired. The data was reloaded, click again.",
+      fileExpired:
+        "The link may have expired. The data was reloaded, click again.",
       history: "Earlier final reports",
       total: "Total",
     },
@@ -999,7 +1210,8 @@ export const extraTranslations = {
     },
     adminExtra: {
       deleteWarning: "Do you really want to delete it? This cannot be undone.",
-      deleteCascade: "Warning: everything inside it is deleted too (if there are no students).",
+      deleteCascade:
+        "Warning: everything inside it is deleted too (if there are no students).",
       deleting: "Deleting...",
       saved: "Saved.",
       created: "Created.",

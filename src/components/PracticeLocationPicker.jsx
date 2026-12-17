@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, useRef } from "react";
 import { toEWKT } from "../utils/location.js";
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
 import {
   MapContainer,
   Marker,
@@ -13,7 +13,13 @@ import L from "leaflet";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
-import { FaMapMarkerAlt, FaSearch, FaCheckCircle } from "react-icons/fa";
+import {
+  FaMapMarkerAlt,
+  FaSearch,
+  FaCheckCircle,
+  FaLocationArrow,
+  FaSpinner,
+} from "react-icons/fa";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import "leaflet/dist/leaflet.css";
 
@@ -28,6 +34,11 @@ const DEFAULT_CENTER = [41.311081, 69.279737];
 const MAP_TILE_URL =
   import.meta.env.VITE_MAP_TILE_URL ||
   "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+
+const spin = keyframes`
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+`;
 
 const Picker = styled.div`
   width: 100%;
@@ -109,6 +120,40 @@ const MapFrame = styled.div`
   }
 `;
 
+const LocateBtn = styled.button`
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid ${({ theme }) => theme.border};
+  background: ${({ theme }) => theme.cardBg};
+  color: ${({ theme }) => theme.primary};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+  padding: 0;
+
+  &:hover:not(:disabled) {
+    border-color: ${({ theme }) => theme.primary};
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  svg.spinning {
+    animation: ${spin} 1s linear infinite;
+  }
+`;
+
 const MapConfirmBtn = styled.button`
   position: absolute;
   bottom: 20px;
@@ -158,7 +203,6 @@ const Selected = styled.div`
 function parseLocation(value) {
   if (!value) return null;
 
-  // 1. GeoJSON obyekt
   if (typeof value === "object" && value !== null) {
     if (
       value.type === "Point" &&
@@ -177,7 +221,6 @@ function parseLocation(value) {
     return null;
   }
 
-  // 2. WKT matn: "POINT(69.27 41.31)"
   if (typeof value === "string") {
     const match = value.match(
       /POINT\s*\(\s*(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s*\)/i,
@@ -187,7 +230,6 @@ function parseLocation(value) {
       const lat = Number(match[2]);
       return Number.isFinite(lat) && Number.isFinite(lng) ? [lat, lng] : null;
     }
-    // 3. "lng,lat" formatini ham sinab ko'ramiz
     const parts = value.split(",").map((p) => Number(p.trim()));
     if (parts.length === 2 && parts.every(Number.isFinite)) {
       const [a, b] = parts;
@@ -199,12 +241,10 @@ function parseLocation(value) {
   return null;
 }
 
-// Mualammo yechimi: invalidateSize va setView
 function MapCenter({ position }) {
   const map = useMap();
 
   useEffect(() => {
-    // Modal ichida xarita ochilganda o'lchamini to'g'rilash
     setTimeout(() => {
       map.invalidateSize();
     }, 100);
@@ -237,6 +277,7 @@ export default function PracticeLocationPicker({
   const [results, setResults] = useState([]);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState("");
+  const [locating, setLocating] = useState(false);
 
   const isSelectedRef = useRef(false);
   const didInit = useRef(false);
@@ -371,6 +412,70 @@ export default function PracticeLocationPicker({
     }
   };
 
+  // Xarita ichidagi navigator ikonkasi bosilganda joriy joylashuvni olish
+  const handleUseCurrentLocation = () => {
+    if (locating) return;
+
+    if (!("geolocation" in navigator)) {
+      setSearchError("Brauzer geolokatsiyani qo‘llab-quvvatlamaydi.");
+      return;
+    }
+    if (typeof window !== "undefined" && window.isSecureContext === false) {
+      setSearchError("Geolokatsiya faqat HTTPS sahifada ishlaydi.");
+      return;
+    }
+
+    setLocating(true);
+    setSearchError("");
+
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const { latitude, longitude } = pos.coords;
+
+        let address = "";
+        try {
+          const resp = await fetch(
+            `https://photon.komoot.io/reverse?lat=${latitude}&lon=${longitude}`,
+          );
+          if (resp.ok) {
+            const data = await resp.json();
+            const feature = data.features?.[0];
+            const props = feature?.properties || {};
+            address = [
+              props.name,
+              props.street,
+              props.housenumber,
+              props.city,
+              props.country,
+            ]
+              .filter(Boolean)
+              .filter((p, i, arr) => arr.indexOf(p) === i)
+              .join(", ");
+          }
+        } catch {
+          /* reverse geocoding ixtiyoriy */
+        }
+
+        const finalAddress = address || "Joriy joylashuv";
+        setPoint(latitude, longitude, finalAddress);
+        setQuery(finalAddress);
+        setTempPosition(null);
+        setLocating(false);
+      },
+      (err) => {
+        setLocating(false);
+        const msg =
+          err.code === err.PERMISSION_DENIED
+            ? "Joylashuvga ruxsat berilmadi."
+            : err.code === err.TIMEOUT
+              ? "Joylashuvni aniqlash vaqti tugadi."
+              : "Joylashuvni aniqlab bo‘lmadi.";
+        setSearchError(msg);
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
+    );
+  };
+
   return (
     <Picker>
       <SearchRow>
@@ -411,7 +516,6 @@ export default function PracticeLocationPicker({
       )}
 
       <MapFrame>
-        {/* MUHIM: position massiv ekanligiga ishonch hosil qilamiz */}
         <MapContainer
           center={Array.isArray(position) ? position : DEFAULT_CENTER}
           zoom={position ? 16 : 12}
@@ -437,6 +541,17 @@ export default function PracticeLocationPicker({
             </Marker>
           )}
         </MapContainer>
+
+        {/* Navigator ikonkasi — xarita ichida, o'ng yuqorida, yozuvsiz */}
+        <LocateBtn
+          type="button"
+          onClick={handleUseCurrentLocation}
+          disabled={locating}
+          title={t("practice.useCurrentLocation") || "Joriy joylashuvim"}
+          aria-label={t("practice.useCurrentLocation") || "Joriy joylashuvim"}
+        >
+          {locating ? <FaSpinner className="spinning" /> : <FaLocationArrow />}
+        </LocateBtn>
 
         {tempPosition && (
           <MapConfirmBtn type="button" onClick={handleConfirmMapPoint}>

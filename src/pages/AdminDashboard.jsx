@@ -1,4 +1,8 @@
-import { Link, useLocation, useNavigate as useRouterNavigate } from "react-router-dom";
+import {
+  Link,
+  useLocation,
+  useNavigate as useRouterNavigate,
+} from "react-router-dom";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import styled, { keyframes } from "styled-components";
 import {
@@ -32,7 +36,12 @@ import api from "../services/api";
 import PracticeLocationPicker from "../components/PracticeLocationPicker.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { getErrorMessage } from "../utils/errors.js";
-import { formatDate, formatDateTime, formatTime, toTimeInput } from "../utils/time.js";
+import {
+  formatDate,
+  formatDateTime,
+  formatTime,
+  toTimeInput,
+} from "../utils/time.js";
 import { dayStatusMeta } from "../utils/practice.js";
 
 // Animatsiyalar
@@ -1022,12 +1031,30 @@ const DropdownItem = styled(Link)`
 
 // Writable fields of each resource (anything else in the form is ignored when saving).
 const WRITE_FIELDS = {
-  users: ["username", "first_name", "last_name", "password", "role", "group", "attached_teacher"],
+  users: [
+    "username",
+    "first_name",
+    "last_name",
+    "password",
+    "role",
+    "group",
+    "attached_teacher",
+  ],
   faculties: ["name", "head_id", "vice_id"],
   departments: ["name", "abbr", "faculty_id", "head_id"],
   directions: ["name", "abbr", "department_id"],
   groups: ["group_number", "direction_id"],
-  practices: ["student", "date", "duty_name", "org_name", "address", "target", "start_time", "end_time", "location"],
+  practices: [
+    "student",
+    "date",
+    "duty_name",
+    "org_name",
+    "address",
+    "target",
+    "start_time",
+    "end_time",
+    "location",
+  ],
 };
 
 const NUMBER_FIELDS = new Set([
@@ -1042,7 +1069,12 @@ const NUMBER_FIELDS = new Set([
 ]);
 
 // Parents: deleting one deletes everything inside it (when there are no students).
-const CASCADE_SECTIONS = new Set(["faculties", "departments", "directions", "groups"]);
+const CASCADE_SECTIONS = new Set([
+  "faculties",
+  "departments",
+  "directions",
+  "groups",
+]);
 
 function toPayloadValue(name, value) {
   if (NUMBER_FIELDS.has(name)) {
@@ -1123,26 +1155,50 @@ export default function AdminDashboard() {
 
   const menuItems = [
     { id: "users", label: t("admin.sections.users"), icon: <FaUser /> },
-    { id: "faculties", label: t("admin.sections.faculties"), icon: <FaUniversity /> },
-    { id: "departments", label: t("admin.sections.departments"), icon: <FaBuilding /> },
-    { id: "directions", label: t("admin.sections.directions"), icon: <FaDirections /> },
+    {
+      id: "faculties",
+      label: t("admin.sections.faculties"),
+      icon: <FaUniversity />,
+    },
+    {
+      id: "departments",
+      label: t("admin.sections.departments"),
+      icon: <FaBuilding />,
+    },
+    {
+      id: "directions",
+      label: t("admin.sections.directions"),
+      icon: <FaDirections />,
+    },
     { id: "groups", label: t("admin.sections.groups"), icon: <FaUsers /> },
-    { id: "practices", label: t("admin.sections.practices"), icon: <FaCalendarAlt /> },
+    {
+      id: "practices",
+      label: t("admin.sections.practices"),
+      icon: <FaCalendarAlt />,
+    },
     { id: "reports", label: t("admin.sections.reports"), icon: <FaFileAlt /> },
-    { id: "final-reports", label: t("nav.finalReports"), icon: <FaFileAlt />, route: "/final-reports" },
+    {
+      id: "final-reports",
+      label: t("nav.finalReports"),
+      icon: <FaFileAlt />,
+      route: "/final-reports",
+    },
   ];
 
   const toMap = (list) =>
-    Array.isArray(list) ? Object.fromEntries(list.filter((x) => x && x.id).map((x) => [x.id, x])) : {};
+    Array.isArray(list)
+      ? Object.fromEntries(list.filter((x) => x && x.id).map((x) => [x.id, x]))
+      : {};
 
   const fetchRelatedData = useCallback(async () => {
-    const [users, faculties, departments, directions, groups] = await Promise.all([
-      api.getUsers().catch(() => []),
-      api.getFaculties().catch(() => []),
-      api.getDepartments().catch(() => []),
-      api.getDirections().catch(() => []),
-      api.getGroups().catch(() => []),
-    ]);
+    const [users, faculties, departments, directions, groups] =
+      await Promise.all([
+        api.getUsers().catch(() => []),
+        api.getFaculties().catch(() => []),
+        api.getDepartments().catch(() => []),
+        api.getDirections().catch(() => []),
+        api.getGroups().catch(() => []),
+      ]);
     setRelatedData({
       users: toMap(users),
       faculties: toMap(faculties),
@@ -1233,7 +1289,8 @@ export default function AdminDashboard() {
       const value = toPayloadValue(name, formData[name]);
       const before = toPayloadValue(name, initialForm[name]);
       if (!editingItem || value !== before) {
-        if (value === "" && !editingItem && ["abbr", "vice_id"].includes(name)) return;
+        if (value === "" && !editingItem && ["abbr", "vice_id"].includes(name))
+          return;
         payload[name] = value;
       }
     });
@@ -1241,8 +1298,13 @@ export default function AdminDashboard() {
       const role = formData.role || initialForm.role;
       if (role !== "student") {
         // other roles: no group and no teacher
-        if (!editingItem || initialForm.group || "group" in payload) payload.group = null;
-        if (!editingItem || initialForm.attached_teacher || "attached_teacher" in payload)
+        if (!editingItem || initialForm.group || "group" in payload)
+          payload.group = null;
+        if (
+          !editingItem ||
+          initialForm.attached_teacher ||
+          "attached_teacher" in payload
+        )
           payload.attached_teacher = null;
       }
     }
@@ -1256,7 +1318,12 @@ export default function AdminDashboard() {
       setFormError(t("practice.locationRequired"));
       return;
     }
-    if (activeMenu === "practices" && formData.start_time && formData.end_time && formData.start_time >= formData.end_time) {
+    if (
+      activeMenu === "practices" &&
+      formData.start_time &&
+      formData.end_time &&
+      formData.start_time >= formData.end_time
+    ) {
       setFormError(t("srv.endAfterStart"));
       return;
     }
@@ -1376,7 +1443,8 @@ export default function AdminDashboard() {
     setEditingItem(item);
 
     // Nested objects from the API -> ids for the form
-    const idOf = (value) => (value && typeof value === "object" ? value.id ?? "" : value ?? "");
+    const idOf = (value) =>
+      value && typeof value === "object" ? (value.id ?? "") : (value ?? "");
     const form = {};
     (WRITE_FIELDS[activeMenu] || []).forEach((name) => {
       if (name === "password") return;
@@ -1493,7 +1561,8 @@ export default function AdminDashboard() {
     return data.filter((item) =>
       Object.entries(item).some(([key, value]) => {
         if (value === null || value === undefined) return false;
-        if (["practice_days", "image", "reports", "location"].includes(key)) return false;
+        if (["practice_days", "image", "reports", "location"].includes(key))
+          return false;
         if (typeof value === "object") {
           try {
             return JSON.stringify(value)
@@ -1510,7 +1579,8 @@ export default function AdminDashboard() {
 
   const sortedData = useMemo(() => {
     return [...filteredData].sort((a, b) => {
-      const field = sortField === "student" && !a.student ? "student_data" : sortField;
+      const field =
+        sortField === "student" && !a.student ? "student_data" : sortField;
       let aValue = a[field],
         bValue = b[field];
       if (typeof aValue === "object" && aValue !== null)
@@ -1533,7 +1603,12 @@ export default function AdminDashboard() {
           "";
       const aNum = Number(aValue),
         bNum = Number(bValue);
-      if (aValue !== "" && bValue !== "" && Number.isFinite(aNum) && Number.isFinite(bNum)) {
+      if (
+        aValue !== "" &&
+        bValue !== "" &&
+        Number.isFinite(aNum) &&
+        Number.isFinite(bNum)
+      ) {
         return sortDirection === "asc" ? aNum - bNum : bNum - aNum;
       }
       const aStr = String(aValue ?? "").toLowerCase(),
@@ -1555,7 +1630,11 @@ export default function AdminDashboard() {
   const paginatedData = sortedData.slice(startIndex, startIndex + itemsPerPage);
 
   const getColumns = () => {
-    const actions = { key: "actions", label: t("finalReport.actions"), sortable: false };
+    const actions = {
+      key: "actions",
+      label: t("finalReport.actions"),
+      sortable: false,
+    };
     const baseColumns = {
       users: [
         { key: "id", label: "ID", sortable: true },
@@ -1563,9 +1642,17 @@ export default function AdminDashboard() {
         { key: "first_name", label: t("fields.first_name"), sortable: true },
         { key: "last_name", label: t("fields.last_name"), sortable: true },
         { key: "role", label: t("fields.role"), sortable: true },
-        { key: "attached_teacher", label: t("fields.attached_teacher"), sortable: true },
+        {
+          key: "attached_teacher",
+          label: t("fields.attached_teacher"),
+          sortable: true,
+        },
         { key: "group", label: t("fields.group"), sortable: true },
-        { key: "practice_days_count", label: t("adminExtra.practiceCount"), sortable: false },
+        {
+          key: "practice_days_count",
+          label: t("adminExtra.practiceCount"),
+          sortable: false,
+        },
         actions,
       ],
       faculties: [
@@ -1587,13 +1674,25 @@ export default function AdminDashboard() {
         { key: "id", label: "ID", sortable: true },
         { key: "name", label: t("fields.name"), sortable: true },
         { key: "abbr", label: t("fields.abbr"), sortable: true },
-        { key: "department_id", label: t("fields.department_id"), sortable: true },
+        {
+          key: "department_id",
+          label: t("fields.department_id"),
+          sortable: true,
+        },
         actions,
       ],
       groups: [
         { key: "id", label: "ID", sortable: true },
-        { key: "group_number", label: t("fields.group_number"), sortable: true },
-        { key: "direction_id", label: t("fields.direction_id"), sortable: true },
+        {
+          key: "group_number",
+          label: t("fields.group_number"),
+          sortable: true,
+        },
+        {
+          key: "direction_id",
+          label: t("fields.direction_id"),
+          sortable: true,
+        },
         { key: "students_count", label: t("students.title"), sortable: false },
         actions,
       ],
@@ -1609,9 +1708,17 @@ export default function AdminDashboard() {
       ],
       reports: [
         { key: "id", label: "ID", sortable: true },
-        { key: "created_at", label: t("finalReport.createdAt"), sortable: true },
+        {
+          key: "created_at",
+          label: t("finalReport.createdAt"),
+          sortable: true,
+        },
         { key: "student", label: t("fields.student"), sortable: true },
-        { key: "practice_day", label: t("adminExtra.practiceDay"), sortable: true },
+        {
+          key: "practice_day",
+          label: t("adminExtra.practiceDay"),
+          sortable: true,
+        },
         actions,
       ],
     };
@@ -1633,7 +1740,8 @@ export default function AdminDashboard() {
       .filter((u) => u && u.role === "student" && u.attached_teacher)
       .map((u) => ({
         value: u.id,
-        label: `${u.last_name} ${u.first_name} (${u.group?.group_number || "—"})`.trim(),
+        label:
+          `${u.last_name} ${u.first_name} (${u.group?.group_number || "—"})`.trim(),
       }));
     const deanOptions = userOptions.filter((u) => u.role === "dean");
     const deputyDeanOptions = userOptions.filter(
@@ -1661,9 +1769,24 @@ export default function AdminDashboard() {
 
     const baseFields = {
       users: [
-        { name: "username", label: t("fields.username"), type: "text", required: true },
-        { name: "first_name", label: t("fields.first_name"), type: "text", required: true },
-        { name: "last_name", label: t("fields.last_name"), type: "text", required: true },
+        {
+          name: "username",
+          label: t("fields.username"),
+          type: "text",
+          required: true,
+        },
+        {
+          name: "first_name",
+          label: t("fields.first_name"),
+          type: "text",
+          required: true,
+        },
+        {
+          name: "last_name",
+          label: t("fields.last_name"),
+          type: "text",
+          required: true,
+        },
         {
           name: "role",
           label: t("fields.role"),
@@ -1726,7 +1849,12 @@ export default function AdminDashboard() {
       ],
       departments: [
         { name: "name", label: t("fields.name"), type: "text", required: true },
-        { name: "abbr", label: t("fields.abbr"), type: "text", required: false },
+        {
+          name: "abbr",
+          label: t("fields.abbr"),
+          type: "text",
+          required: false,
+        },
         {
           name: "faculty_id",
           label: t("fields.faculty_id"),
@@ -1744,7 +1872,12 @@ export default function AdminDashboard() {
       ],
       directions: [
         { name: "name", label: t("fields.name"), type: "text", required: true },
-        { name: "abbr", label: t("fields.abbr"), type: "text", required: false },
+        {
+          name: "abbr",
+          label: t("fields.abbr"),
+          type: "text",
+          required: false,
+        },
         {
           name: "department_id",
           label: t("fields.department_id"),
@@ -1833,8 +1966,18 @@ export default function AdminDashboard() {
   // practice day status (computed by the server from the time)
   const renderStatusBadge = (status) => {
     if (!status) return <StatusBadge className="inactive">-</StatusBadge>;
-    const cls = { success: "approved", pending: "pending", rejected: "rejected", no_permission: "inactive" }[status] || "inactive";
-    return <StatusBadge className={cls}>{t(dayStatusMeta(status).labelKey)}</StatusBadge>;
+    const cls =
+      {
+        success: "approved",
+        pending: "pending",
+        rejected: "rejected",
+        no_permission: "inactive",
+      }[status] || "inactive";
+    return (
+      <StatusBadge className={cls}>
+        {t(dayStatusMeta(status).labelKey)}
+      </StatusBadge>
+    );
   };
 
   const handleSort = (field) => {
@@ -1934,13 +2077,22 @@ export default function AdminDashboard() {
                   ))}
                 </FormSelect>
               ) : null}
-              {field.type === "select" && activeMenu === "practices" && field.name === "student" ? (
-                <small style={{ opacity: 0.7 }}>{t("adminExtra.studentNoTeacherHint")}</small>
+              {field.type === "select" &&
+              activeMenu === "practices" &&
+              field.name === "student" ? (
+                <small style={{ opacity: 0.7 }}>
+                  {t("adminExtra.studentNoTeacherHint")}
+                </small>
               ) : null}
-              {field.type === "select" && field.options?.length === 0 && field.name === "attached_teacher" ? (
-                <small style={{ color: "#ef4444" }}>{t("adminExtra.noTeachers")}</small>
+              {field.type === "select" &&
+              field.options?.length === 0 &&
+              field.name === "attached_teacher" ? (
+                <small style={{ color: "#ef4444" }}>
+                  {t("adminExtra.noTeachers")}
+                </small>
               ) : null}
-              {field.type === "select" ? null : field.type === "location-picker" ? (
+              {field.type === "select" ? null : field.type ===
+                "location-picker" ? (
                 <PracticeLocationPicker
                   value={formData.location || ""}
                   onChange={handleLocationChange}
@@ -2320,11 +2472,19 @@ export default function AdminDashboard() {
                             ) : column.key === "role" ? (
                               t(`role.${item.role}`)
                             ) : column.key === "practice_days_count" ? (
-                              item.role === "student" ? (item.practice_days?.length ?? 0) : "—"
+                              item.role === "student" ? (
+                                (item.practice_days?.length ?? 0)
+                              ) : (
+                                "—"
+                              )
                             ) : column.key === "students_count" ? (
-                              item.students?.length ?? 0
+                              (item.students?.length ?? 0)
                             ) : column.key === "practice_day" ? (
-                              item.practice_day ? `#${item.practice_day}` : "-"
+                              item.practice_day ? (
+                                `#${item.practice_day}`
+                              ) : (
+                                "-"
+                              )
                             ) : (
                               (() => {
                                 const value = item[column.key];
@@ -2386,7 +2546,8 @@ export default function AdminDashboard() {
                           </div>
                           {searchQuery && (
                             <div>
-                              {t("adminExtra.noResults")} "<strong>{searchQuery}</strong>"
+                              {t("adminExtra.noResults")} "
+                              <strong>{searchQuery}</strong>"
                             </div>
                           )}
                         </EmptyState>
@@ -2401,7 +2562,10 @@ export default function AdminDashboard() {
                   <PaginationInfo>
                     {t("adminExtra.shown", {
                       from: startIndex + 1,
-                      to: Math.min(startIndex + itemsPerPage, sortedData.length),
+                      to: Math.min(
+                        startIndex + itemsPerPage,
+                        sortedData.length,
+                      ),
                       total: sortedData.length,
                     })}
                   </PaginationInfo>
@@ -2503,7 +2667,8 @@ export default function AdminDashboard() {
                 <FaExclamationCircle />
               </DeleteIcon>
               <DeleteText>
-                {getFormTemplate()?.title}: #{deleteItemId}. {t("adminExtra.deleteWarning")}
+                {getFormTemplate()?.title}: #{deleteItemId}.{" "}
+                {t("adminExtra.deleteWarning")}
                 {CASCADE_SECTIONS.has(activeMenu) && (
                   <>
                     <br />
